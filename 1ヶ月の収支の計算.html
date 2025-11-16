@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>一人暮らし生活費シミュレーション</title>
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 10px; }
+th, td { border: 1px solid #333; padding: 5px; text-align: center; }
+th { background-color: #f2f2f2; }
+input[type="number"] { width: 100px; }
+input[type="text"] { width: 150px; }
+.red { color: red; }
+.green { color: green; }
+.add-btn { margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<h2>一人暮らし生活費シミュレーション</h2>
+<p>自由に項目を追加して、生活費を計算できます。</p>
+<p>直接、表の中に数字を入力してください。</p>
+
+<table id="table">
+  <thead>
+    <tr>
+      <th>項目名</th>
+      <th>金額</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>住宅費</td><td><input type="number" value="0" min="0" onchange="updateTotal()"></td></tr>
+    <tr><td>食費</td><td><input type="number" value="0" min="0" onchange="updateTotal()"></td></tr>
+    <tr><td>光熱費(ガス・電気・水道他）</td><td><input type="number" value="0" min="0" onchange="updateTotal()"></td></tr>
+    <tr><td>交通・通信費(ガソリン・携帯通信他）</td><td><input type="number" value="0" min="0" onchange="updateTotal()"></td></tr>
+    <tr><td>交際費(宴会他)</td><td><input type="number" value="0" min="0" onchange="updateTotal()"></td></tr>
+    <tr><td>教育娯楽費</td><td><input type="number" value="0" min="0" onchange="updateTotal()"></td></tr>
+    <tr><td>クルマのローン返済費</td><td><input type="number" value="0" min="0" onchange="updateTotal()"></td></tr>
+    <tr><td>生命保険料</td><td><input type="number" value="0" min="0" onchange="updateTotal()"></td></tr>
+    <tr><td>家具・家事用品費・保健医療費</td><td><input type="number" value="0" min="0" onchange="updateTotal()"></td></tr>
+    <tr><td>その他</td><td><input type="number" value="0" min="0" onchange="updateTotal()"></td></tr>
+    <tr><td>預貯金</td><td><input type="number" value="0" min="0" onchange="updateTotal()"></td></tr>
+  </tbody>
+</table>
+
+<p>収入：<input type="number" id="income" value="0" min="0" onchange="updateTotal()"> 円</p>
+<p>支出合計：<span id="total">0</span> 円</p>
+<p>収支：<span id="balance">0</span> 円 (<span id="status">黒字</span>)</p>
+
+<button class="add-btn" onclick="addItem()">項目追加</button>
+
+<script>
+function updateTotal() {
+  const tbody = document.querySelector('#table tbody');
+  let total = 0;
+  for (const row of tbody.rows) {
+    total += Number(row.cells[1].querySelector('input').value);
+  }
+  document.getElementById('total').textContent = total;
+  const income = Number(document.getElementById('income').value);
+  const balance = income - total;
+  document.getElementById('balance').textContent = balance;
+  const statusEl = document.getElementById('status');
+  if (balance >= 0) {
+    statusEl.textContent = "黒字";
+    statusEl.className = "green";
+  } else {
+    statusEl.textContent = "赤字";
+    statusEl.className = "red";
+  }
+}
+
+function addItem() {
+  const name = prompt("追加する項目名を入力してください:");
+  if (!name) return;
+  const tbody = document.querySelector('#table tbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${name}</td><td><input type="number" value="0" min="0" onchange="updateTotal()"></td>`;
+  tbody.appendChild(tr);
+  updateTotal();
+}
+
+// 初期計算
+updateTotal();
+</script>
+
+</body>
+</html>
